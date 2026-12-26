@@ -1,0 +1,5 @@
+idx = int(input())
+arr = list(map(int, input().split()))
+arr.sort()
+target = idx // 2
+print(arr[target])
