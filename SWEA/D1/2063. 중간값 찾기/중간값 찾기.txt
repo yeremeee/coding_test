@@ -1,5 +1,21 @@
-idx = int(input())
-arr = list(map(int, input().split()))
-arr.sort()
-target = idx // 2
-print(arr[target])
+import java.util.*;
+
+class Solution
+{
+	public static void main(String args[]) throws Exception
+	{
+		
+		Scanner sc = new Scanner(System.in);
+        
+        int idx = sc.nextInt();
+        List<Integer> list = new ArrayList<>();
+        
+        for (int i = 0; i < idx; i++){
+            list.add(sc.nextInt());
+        }
+            
+        Collections.sort(list);
+        System.out.println(list.get(idx/2));
+        
+	}
+}
