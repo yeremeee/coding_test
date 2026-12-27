@@ -1,7 +1,18 @@
-num = input()
-result = 0
+import java.util.Scanner;
+import java.io.FileInputStream;
 
-for n in num:
-    result += int(n)
-
-print(result)
+class Solution
+{
+	public static void main(String args[]) throws Exception
+	{
+		Scanner sc = new Scanner(System.in);
+        String num = sc.nextLine();
+        int result = 0;
+        
+        for(int i = 0; i < num.length(); i++){
+            result += num.charAt(i) - '0';
+        }
+        
+        System.out.println(result);
+	}
+}
