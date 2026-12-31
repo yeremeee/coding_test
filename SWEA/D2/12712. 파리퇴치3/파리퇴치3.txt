@@ -1,44 +1,71 @@
-T = int(input())
+import java.util.*;
+import java.io.FileInputStream;
 
-for test_case in range(1, T + 1):
-    n, m = map(int, input().split())
-    arr = []
-    
-    px = [1, -1, 0, 0]
-    py = [0, 0, 1, -1]
-    
-    xx =[1, 1, -1, -1]
-    xy =[1, -1, 1, -1]
-    
-    result = 0
-    
-    for i in range(0, n):
-        arr.append(list(map(int, input().split())))
-    
-    for x in range(n):
-        for y in range(n):
-            p_sum = arr[x][y]
-            x_sum = arr[x][y]
-
-            for k in range(1, m):
-                for i in range(4):
-                    nx1 = x + k * px[i]
-                    ny1 = y + k * py[i]
-
-                    if nx1 >= n or nx1 < 0 or ny1 >= n or ny1 < 0:
-                        continue
-
-                    p_sum += arr[nx1][ny1]
-
-                for i in range(4):
-                    nx2 = x + k * xx[i]
-                    ny2 = y + k * xy[i]
-
-                    if nx2 >= n or nx2 < 0 or ny2 >= n or ny2 < 0:
-                        continue
-
-                    x_sum += arr[nx2][ny2]
-                  
-            result = max(result, p_sum, x_sum)
-
-    print(f"#{test_case} {result}")     
+class Solution
+{
+	public static void main(String args[]) throws Exception
+	{
+		Scanner sc = new Scanner(System.in);
+		int T;
+		T=sc.nextInt();
+        
+        int[] px = {1, -1, 0, 0};
+        int[] py = {0, 0, 1, -1};
+        
+        int[] xx = {1, 1, -1, -1};
+        int[] xy = {1, -1, 1, -1};
+		
+		for(int test_case = 1; test_case <= T; test_case++)
+		{
+            int result = 0;
+            
+            int n = sc.nextInt();
+            int m = sc.nextInt();
+            
+            List<List<Integer>> list = new ArrayList<>();
+            
+            for (int i = 0; i < n; i++) {
+                List<Integer> subList = new ArrayList<>();
+                for (int j = 0; j < n; j++) {
+                    int num = sc.nextInt();
+                    subList.add(num);
+                }
+                list.add(subList);
+            }
+            
+            for (int x = 0; x < n; x++) {
+                for (int y = 0; y < n; y++) {
+                    int pSum = list.get(x).get(y);
+                    int xSum =  list.get(x).get(y);
+                    
+                    for (int k = 1; k < m; k++){
+                        for (int i = 0; i < 4; i++){
+                            int nx = x + k * px[i];
+                            int ny = y + k * py[i];
+                            
+                            if (nx >= n || nx < 0 || ny >= n || ny < 0){
+                                continue;
+                            }
+                            
+                            pSum += list.get(nx).get(ny);
+                        }
+                        
+                        for (int i = 0; i < 4; i++){
+                            int nx = x + k * xx[i];
+                            int ny = y + k * xy[i];
+                            
+                            if (nx >= n || nx < 0 || ny >= n || ny < 0){
+                                continue;
+                            }
+                            
+                            xSum += list.get(nx).get(ny);
+                        }
+                    }
+                    result = Math.max(result, Math.max(pSum, xSum));
+                }
+            }
+            
+            System.out.println("#" + test_case + " " + result);
+		}
+	}
+}
