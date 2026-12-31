@@ -1,0 +1,44 @@
+T = int(input())
+
+for test_case in range(1, T + 1):
+    n, m = map(int, input().split())
+    arr = []
+    
+    px = [1, -1, 0, 0]
+    py = [0, 0, 1, -1]
+    
+    xx =[1, 1, -1, -1]
+    xy =[1, -1, 1, -1]
+    
+    result = 0
+    
+    for i in range(0, n):
+        arr.append(list(map(int, input().split())))
+    
+    for x in range(n):
+        for y in range(n):
+            p_sum = arr[x][y]
+            x_sum = arr[x][y]
+
+            for k in range(1, m):
+                for i in range(4):
+                    nx1 = x + k * px[i]
+                    ny1 = y + k * py[i]
+
+                    if nx1 >= n or nx1 < 0 or ny1 >= n or ny1 < 0:
+                        continue
+
+                    p_sum += arr[nx1][ny1]
+
+                for i in range(4):
+                    nx2 = x + k * xx[i]
+                    ny2 = y + k * xy[i]
+
+                    if nx2 >= n or nx2 < 0 or ny2 >= n or ny2 < 0:
+                        continue
+
+                    x_sum += arr[nx2][ny2]
+                  
+            result = max(result, p_sum, x_sum)
+
+    print(f"#{test_case} {result}")     
