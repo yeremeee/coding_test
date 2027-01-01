@@ -1,42 +1,68 @@
-T = int(input())
+import java.util.*;
+import java.io.FileInputStream;
 
-def turn(arr, n):
-    result = []
+class Solution
+{
+	public static void main(String args[]) throws Exception
+	{
+		Scanner sc = new Scanner(System.in);
+		int T;
+		T=sc.nextInt();
+	
+		for(int test_case = 1; test_case <= T; test_case++)
+		{
+            int n = sc.nextInt();
+            List<List<Integer>> orgList = new ArrayList<>();
+            
+            for (int i = 0; i < n; i++) {
+                List<Integer> subList = new ArrayList<>();
+                
+                for (int j = 0; j < n; j++){
+                    int num = sc.nextInt();
+                    subList.add(num);
+                }
+                
+                orgList.add(subList);
+            }
+            
+            List<List<Integer>> first = turn(orgList, n);
+            List<List<Integer>> second = turn(first, n);
+            List<List<Integer>> third = turn(second, n);
+            
+            System.out.println("#" + test_case);
+            
+            for (int i = 0; i < n; i++){
+                for (int j = 0; j < n; j++){
+                    System.out.print(first.get(i).get(j));
+                }
+                System.out.print(" ");
+                
+                for (int j = 0; j < n; j++){
+                    System.out.print(second.get(i).get(j));
+                }
+                System.out.print(" ");
+                
+                for (int j = 0; j < n; j++){
+                    System.out.print(third.get(i).get(j));
+                }
+                System.out.println();
+            }
+		}
+	}
     
-    for i in range(n):
-        sub_arr = []
+    public static List<List<Integer>> turn(List<List<Integer>> list, int n){
+        List<List<Integer>> result = new ArrayList<>();
         
-        for j in range(n-1, -1, -1):
-            sub_arr.append(arr[j][i])
+        for (int i = 0; i < n; i++){
+            List<Integer> subList = new ArrayList<>();
+            
+            for (int j = n - 1; j >= 0; j--){
+                subList.add(list.get(j).get(i));
+            }
+            
+            result.add(subList);
+        }
         
-        result.append(sub_arr)
-    
-    return result
-
-
-for test_case in range(1, T + 1):
-    n = int(input())
-    arr = []
-    
-    for i in range(n):
-    	arr.append(list(map(int, input().split())))
-      
-    first = turn(arr, n)
-    second = turn(first, n)
-    third = turn(second, n)
-    
-    print(f'#{test_case}')
-    
-    for i in range(n):
-        for j in range(n):
-            print(first[i][j], end='')
-        print(' ', end='')
-        
-        for j in range(n):
-            print(second[i][j], end='')
-        print(' ', end='')
-        
-        for j in range(n):
-            print(third[i][j], end='')    
-        print()
-
+        return result;
+    }
+}
