@@ -1,33 +1,60 @@
-T = int(input())
+import java.util.*;
+import java.io.FileInputStream;
 
-def cal_num(big_arr, small_arr):
-    result = float('-inf')
-    big_len = len(big_arr)
-    small_len = len(small_arr)
-    
-    for i in range(big_len - small_len + 1):
-        total = 0
-        
-        for j in range(small_len):
-            total += big_arr[i + j] * small_arr[j]
-           
-        if result < total:
-            result = total
+class Solution
+{
+	public static void main(String args[]) throws Exception
+	{
+		Scanner sc = new Scanner(System.in);
+		int T;
+		T=sc.nextInt();
+	
+		for(int test_case = 1; test_case <= T; test_case++)
+		{
+            int n = sc.nextInt();
+            int m = sc.nextInt();
             
-    return result
-
-for test_case in range(1, T + 1):
-    result = 0
-    n, m = map(int, input().split())
-    
-    arr1 = list(map(int, input().split()))
-    arr2 = list(map(int, input().split()))
-    
-    if len(arr1) > len(arr2):
-        result = cal_num(arr1, arr2)
-    else :
-        result = cal_num(arr2, arr1)
+            int[] arr1 = new int[n];
+            int[] arr2 = new int[m];
+            
+            for (int i = 0; i < n; i++){
+                arr1[i] = sc.nextInt();
+            }
+            
+            for (int i = 0; i < m; i++){
+                arr2[i] = sc.nextInt();
+            }
+            
+            int result = 0;
+            
+            if (arr1.length < arr2.length){
+                result = calNum(arr2, arr1);
+            } else {
+                result = calNum(arr1, arr2);
+            }
+            
+            System.out.println("#" + test_case + " " + result);
+		}
         
-    print(f"#{test_case}", end=' ' )
-    print(result)
+        
+	}
     
+    public static int calNum(int[] bigArr, int[] smallArr){
+        int result = Integer.MIN_VALUE;
+        int bigLen = bigArr.length;
+        int smallLen = smallArr.length;
+        
+        for (int i = 0; i < bigLen - smallLen + 1; i++){
+            int total = 0;
+            
+            for (int j = 0; j < smallLen; j++){
+                total += bigArr[i+j] * smallArr[j];
+            }
+            
+            if (result < total){
+                result = total;
+            }
+        }
+        return result;
+    }
+}
